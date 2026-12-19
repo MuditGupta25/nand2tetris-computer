@@ -1,0 +1,16 @@
+// File name: Nor.hdl
+// Note: This is not in Nand2Tetris Project 1's built-in dropdown/test list. It is written just for interest.
+/**
+ * Nor gate (custom extra chip):
+ * if (a or b) out = 0, else out = 1
+ */
+CHIP Nor {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Nand(a=a, b=a, out=notA);
+    Nand(a=b, b=b, out=notB);
+    Nand(a=notA, b=notB, out=orOut);
+    Nand(a=orOut, b=orOut, out=out);
+}
