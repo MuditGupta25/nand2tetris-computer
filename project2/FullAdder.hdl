@@ -1,0 +1,18 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: FullAdder.hdl
+/**
+ * Computes the sum of three bits.
+ */
+CHIP FullAdder {
+    IN a, b, c;  // 1-bit inputs
+    OUT sum,     // Right bit of a + b + c
+        carry;   // Left bit of a + b + c
+
+    PARTS:
+    HalfAdder(a=a, b=b, sum=ab, carry=temp1);
+    HalfAdder(a=ab, b=c, sum=sum, carry=temp2);
+    Or(a=temp1, b=temp2, out=carry);
+    // Xor(a=temp1, b=temp2, out=carry);           //Since Xor and Or only disagree on (1, 1), they behave identically here. In real silicon, engineers still pick Or because Or uses fewer transistors and is faster than Xor.
+}
