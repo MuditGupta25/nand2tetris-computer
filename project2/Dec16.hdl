@@ -1,0 +1,13 @@
+// File name: Dec16.hdl
+// Note: This is not in Nand2Tetris Project 2's built-in dropdown/test list. It is written just for interest.
+/**
+ * 16-bit decrementer:
+ * out = in - 1
+ */
+ CHIP Dec16 {
+    IN in[16];
+    OUT out[16];
+
+    PARTS:
+    Add16(a=in, b=true, out=out);   // in + (-1) = in - 1
+}
